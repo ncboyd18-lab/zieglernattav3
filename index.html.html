@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Karl Ziegler &amp; Giulio Natta — 1963 Nobel Prize Study Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecec;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #1f6b48;
+      --positive-soft: #e6f4ed;
+      --warning: #8f5b00;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 64ch;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip.pine {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--button-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-secondary.active,
+    .btn-toggle.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-reviewed {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-reviewed:hover {
+      background: var(--secondary-soft);
+    }
+    .btn-reviewed.is-done {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Navigation & Study Progress Bar */
+    .study-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .progress-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .progress-stat-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-bar-track {
+      width: 140px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Grids & Asymmetric Layouts */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-tile .kpi-num {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .kpi-tile .kpi-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .laureate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .laureate-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .laureate-card.natta {
+      border-top-color: var(--data-2);
+    }
+    .laureate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .laureate-dates {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .fact-dl {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.36fr) minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+    .fact-dl dt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .fact-dl dd {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Section wrapper */
+    .study-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Asymmetric split for prose + visual lab */
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Timeline Explorer */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .timeline-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-item {
+      text-align: left;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--data-context);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      min-height: 44px;
+      justify-content: stretch;
+    }
+    .timeline-item.who-ziegler { border-left-color: var(--data-1); }
+    .timeline-item.who-natta { border-left-color: var(--data-2); }
+    .timeline-item.who-both { border-left-color: var(--data-3); }
+    .timeline-item:hover {
+      background: var(--surface-container);
+    }
+    .timeline-item.selected {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1.5px var(--outline);
+    }
+    .tl-year {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .timeline-detail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Mechanism & Tacticity Visuals */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .stepper-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      text-align: left;
+      justify-content: flex-start;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .step-btn.active .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Honors Accordion / Grid */
+    .honors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .honors-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .honors-list li {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .honors-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .honor-yr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Flashcards */
+    .flashcard-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .flashcard-face {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-face.flipped {
+      background: var(--surface-container);
+    }
+    .flashcard-term {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .flashcard-answer {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    /* Quiz */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--background);
+      border: var(--button-border);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      font-weight: 500;
+      line-height: 1.4;
+      min-height: 48px;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.incorrect {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-soft);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .fact-dl {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .laureate-grid,
+      .lab-split,
+      .lab-split-equal,
+      .timeline-container,
+      .flashcard-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .kpi-strip,
+      .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .study-nav {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Nobel Dossier · 1963</span>
+          <span class="dossier-meta">Chemistry Prize · Shared 1/2 Each · Interactive Study Guide</span>
+        </div>
+        <span class="dossier-meta" id="save-status">Study state ready</span>
+      </div>
+
+      <h1>Karl Ziegler &amp; Giulio Natta: Architecture of the Giant Molecule</h1>
+      <p class="standfirst">
+        How organoaluminum catalysis in Mülheim and X-ray stereochemistry in Milan converged to build crystalline polyethylene and isotactic polypropylene—earning the 1963 Nobel Prize in Chemistry.
+      </p>
+
+      <!-- Study Navigation & Mastery Progress -->
+      <nav class="study-nav" aria-label="Study guide sections and progress">
+        <div class="nav-links">
+          <a class="nav-link" href="#biographies">01 Biographies</a>
+          <a class="nav-link" href="#catalysis">02 Ziegler Catalysis</a>
+          <a class="nav-link" href="#tacticity">03 Natta &amp; Tacticity</a>
+          <a class="nav-link" href="#honors">04 Honors</a>
+          <a class="nav-link" href="#flashcards">05 Flashcards</a>
+          <a class="nav-link" href="#quiz">06 Self-Test</a>
+        </div>
+        <div class="progress-readout">
+          <div class="progress-stat">
+            <span class="progress-stat-label">Sections Reviewed</span>
+            <span class="progress-stat-val" id="sections-progress-text">0 / 4</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="sections-progress-fill"></div>
+          </div>
+          <div class="progress-stat">
+            <span class="progress-stat-label">Quiz Score</span>
+            <span class="progress-stat-val" id="quiz-score-text">0 / 8</span>
+          </div>
+          <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Reset Progress
+          </button>
+        </div>
+      </nav>
+
+      <!-- Headline Metrics -->
+      <div class="kpi-strip">
+        <div class="kpi-tile">
+          <span class="kpi-label">Nobel Motivation (1963)</span>
+          <span class="kpi-num">1/2 Share</span>
+          <span class="kpi-note">“For their discoveries in the field of the chemistry and technology of high polymers.”</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Isotactic Breakthrough</span>
+          <span class="kpi-num">11 Mar 1954</span>
+          <span class="kpi-note">Natta obtains crystalline isotactic polypropylene in Milan using Ziegler-type catalysis.</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Low-Pressure HDPE</span>
+          <span class="kpi-num">MW &gt; 30,000</span>
+          <span class="kpi-note">Ziegler &amp; H. Breil polymerize ethylene at 1 atm with TiCl₃ and Et₂AlCl (1953).</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Industrial Scale-Up</span>
+          <span class="kpi-num">1957</span>
+          <span class="kpi-note">Montecatini launches commercial polypropylene (Moplen) at its Ferrara plant.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: BIOGRAPHICAL PROFILES & SYNCHRONIZED TIMELINE -->
+    <section id="biographies" class="study-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill">Biographical Profiles</span>
+          <span class="dossier-meta">Helsa &amp; Mülheim vs. Imperia &amp; Milan</span>
+        </div>
+        <button type="button" class="btn-reviewed" id="review-btn-bio" onclick="toggleSectionReviewed('bio')">
+          Mark Section Reviewed
+        </button>
+      </div>
+
+      <div class="section-header-row">
+        <div>
+          <h2>Two Parallel Careers That Converged on the Catalyst</h2>
+          <p style="margin-top: var(--space-sm);">
+            Before 1952, Karl Ziegler was investigating coal-gas ethylene and organoaluminum reactions in Germany, while Giulio Natta was applying X-ray diffraction to catalysts and synthetic rubber in Italy. Both combined fundamental mechanistic insight with industrial partnerships.
+          </p>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Laureate Fact Sheets -->
+      <div class="laureate-grid">
+        <article class="laureate-card card-wrapper">
+          <div class="laureate-head">
+            <div>
+              <span class="tag-chip slate">German Chemist · Share 1/2</span>
+              <h3 style="margin-top: var(--space-xs);">Karl Waldemar Ziegler</h3>
+            </div>
+            <span class="laureate-dates">1898 – 1973</span>
+          </div>
+          <dl class="fact-dl">
+            <dt>Born &amp; Died</dt>
+            <dd>26 Nov 1898, Helsa (near Kassel), German Empire — 12 Aug 1973, Mülheim, West Germany (fell ill on a 1972 eclipse-viewing cruise).</dd>
+            <dt>Education</dt>
+            <dd>University of Marburg (Ph.D. 1920 under Karl von Auwers on semibenzole; studies interrupted by 1918 WWI soldier deployment).</dd>
+            <dt>Key Posts</dt>
+            <dd>University of Heidelberg (1926–1936); University of Halle-Saale &amp; visiting lecturer at Chicago (1936); Director, Max-Planck-Institut für Kohlenforschung, Mülheim/Ruhr (1943–1969).</dd>
+            <dt>Historical Context</dt>
+            <dd>Patron Member of the SS and recipient of the War Merit Cross 2nd Class (Oct 1940); after WWII, helped establish the Gesellschaft Deutscher Chemiker (president 1949–1954).</dd>
+            <dt>Personal &amp; Legacy</dt>
+            <dd>Married Maria Kurtz (1922); children Marianne Witte (MD) and Erhart Ziegler (physicist &amp; patent attorney); 10 grandchildren. Bequeathed 42 paintings to the Mülheim Ziegler Art Museum and funded the 40 million DM Ziegler Fund.</dd>
+            <dt>Nobel Lecture</dt>
+            <dd><em>“Consequences and Development of an Invention”</em> (12 December 1963).</dd>
+          </dl>
+        </article>
+
+        <article class="laureate-card natta card-wrapper">
+          <div class="laureate-head">
+            <div>
+              <span class="tag-chip">Italian Chemical Engineer · Share 1/2</span>
+              <h3 style="margin-top: var(--space-xs);">Giulio Natta</h3>
+            </div>
+            <span class="laureate-dates">1903 – 1979</span>
+          </div>
+          <dl class="fact-dl">
+            <dt>Born &amp; Died</dt>
+            <dd>26 Feb 1903, Imperia, Kingdom of Italy — 2 May 1979, Bergamo, Italy.</dd>
+            <dt>Education</dt>
+            <dd>Initially studied pure mathematics at Genoa; graduated in Chemical Engineering at Politecnico di Milano (1924); teaching exams (1927).</dd>
+            <dt>Key Posts</dt>
+            <dd>Pavia University (1933–1935); University of Rome (1935); Polytechnic of Turin (1936–1938); Director of Industrial Chemistry, Politecnico di Milano (from 1938).</dd>
+            <dt>Historical Context</dt>
+            <dd>His 1938 Milan appointment occurred controversially after predecessor Mario Giacomo Levi was forced out by Fascist racial laws against Jews. Later partnered closely with Pier Giustiniani of Montecatini (1947 US petrochemistry tour) and founded the 1961 CNR macromolecular institute.</dd>
+            <dt>Personal &amp; Resilience</dt>
+            <dd>Married literature graduate Rosita Beati (1935; died 1968), who coined <em>isotactic</em>, <em>atactic</em>, and <em>syndiotactic</em>; children Giuseppe and Franca. Diagnosed with Parkinson’s disease in 1956; aided by Giuseppe and four colleagues at the 1963 Stockholm speech.</dd>
+            <dt>Nobel Lecture</dt>
+            <dd><em>“From the Stereospecific Polymerization to the Asymmetric Autocatalytic Synthesis of Macromolecules”</em> (12 December 1963).</dd>
+          </dl>
+        </article>
+      </div>
+
+      <!-- Interactive Synchronized Timeline -->
+      <div class="figure-card" style="margin-top: var(--space-sm);">
+        <div class="filter-toolbar" style="margin-bottom: var(--space-lg);">
+          <div class="control-group">
+            <span class="control-label">Filter by Laureate</span>
+            <div class="btn-row" role="group" aria-label="Filter timeline by scientist">
+              <button type="button" class="btn-secondary btn-toggle active" id="tl-who-all" onclick="setTimelineWho('all')">All Milestones</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-who-ziegler" onclick="setTimelineWho('ziegler')">Karl Ziegler</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-who-natta" onclick="setTimelineWho('natta')">Giulio Natta</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-who-both" onclick="setTimelineWho('both')">Convergence &amp; Nobel</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Filter by Era</span>
+            <div class="btn-row" role="group" aria-label="Filter timeline by era">
+              <button type="button" class="btn-secondary btn-toggle active" id="tl-era-all" onclick="setTimelineEra('all')">All Years</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-era-early" onclick="setTimelineEra('early')">1898–1932</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-era-mid" onclick="setTimelineEra('mid')">1933–1946</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-era-break" onclick="setTimelineEra('break')">1947–1955</button>
+              <button type="button" class="btn-secondary btn-toggle" id="tl-era-late" onclick="setTimelineEra('late')">1956–1979</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-list" id="timeline-list" aria-live="polite"></div>
+          <aside class="timeline-detail-card" id="timeline-detail" aria-live="polite">
+            <span class="tag-chip slate">Select a milestone</span>
+            <h3>Timeline Context</h3>
+            <p>Click any milestone on the left to inspect its scientific significance, institutional setting, and connection to polymer chemistry.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ZIEGLER'S SCIENTIFIC ARC & INTERACTIVE CATALYSIS LAB -->
+    <section id="catalysis" class="study-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill">Organometallic Catalysis</span>
+          <span class="dossier-meta">Free Radicals · Ring Synthesis · The Nickel Effect</span>
+        </div>
+        <button type="button" class="btn-reviewed" id="review-btn-catalysis" onclick="toggleSectionReviewed('catalysis')">
+          Mark Section Reviewed
+        </button>
+      </div>
+
+      <h2>From Carbon–Carbon Dissociation to Low-Pressure Polyethylene</h2>
+
+      <div class="lab-split">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p>
+            Ziegler’s scientific career formed a continuous chain of inquiry starting from one core question he posed as a young professor: <em>what steric and electronic factors govern the dissociation of carbon–carbon bonds in substituted ethane derivatives?</em>
+          </p>
+          <p>
+            That question led him through four interconnected pillars of organic chemistry:
+          </p>
+          <div class="aside-box">
+            <ul style="margin: 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <li><strong>Tri-valent carbon free radicals (1923–1925):</strong> Prepared halochromic salts from carbinols and synthesized 1,2,4,5-tetraphenylallyl (1923) and pentaphenylcyclopentadienyl (1925)—far more stable than triphenylmethyl.</li>
+              <li><strong>Many-membered rings (1933):</strong> Using alkali-metal amine salts under high dilution (the <em>Ruggli–Ziegler dilution principle</em>), Ziegler cyclized long-chain dinitriles into C₁₄–C₃₃ alicyclic ketones in 60–80% yields, enabling syntheses such as muscone.</li>
+              <li><strong>Organolithium &amp; “living” oligomers (1927–1930):</strong> Synthesized lithium alkyls directly via metal–halogen exchange (1930) and earlier showed phenylisopropyl potassium adds across stilbene and successively adds butadiene without terminating the active organopotassium end (1927).</li>
+              <li><strong>The Nickel Effect &amp; TiCl₃ breakthrough (1953):</strong> At Mülheim, coal-gas ethylene reacted with aluminum alkyls unexpectedly stopped at the dimer <strong>1-butene</strong> because trace nickel salts catalyzed R₂AlH elimination. Testing other transition metals, Ziegler and student H. Breil found <strong>titanium trichloride (TiCl₃) + diethylaluminum chloride (Et₂AlCl)</strong> suppressed elimination and polymerized ethylene at atmospheric pressure into linear HDPE (MW &gt; 30,000).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Mechanism & Nickel-Effect Lab -->
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-sm);">
+            <div>
+              <span class="tag-chip slate">Interactive Mechanism Lab</span>
+              <h3 style="margin-top: var(--space-xs);">Why One Trace Metal Changed Plastics</h3>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Catalyst Condition</span>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary btn-toggle active" id="mech-mode-ti" onclick="setMechMode('titanium')">TiCl₃ + Et₂AlCl (Growth)</button>
+                <button type="button" class="btn-secondary btn-toggle" id="mech-mode-ni" onclick="setMechMode('nickel')">Trace Ni Salt (Elimination)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stepper-list" role="group" aria-label="Catalysis mechanism steps">
+            <button type="button" class="step-btn active" id="mech-step-0" onclick="setMechStep(0)">
+              <span class="index-num">01</span>
+              <span id="mech-step-label-0">Active Site Formation (Et₂AlCl alkylates TiCl₃)</span>
+            </button>
+            <button type="button" class="step-btn" id="mech-step-1" onclick="setMechStep(1)">
+              <span class="index-num">02</span>
+              <span id="mech-step-label-1">Ethylene Coordination at Atmospheric Pressure</span>
+            </button>
+            <button type="button" class="step-btn" id="mech-step-2" onclick="setMechStep(2)">
+              <span class="index-num">03</span>
+              <span id="mech-step-label-2">Wedging Insertion vs. R₂AlH Elimination</span>
+            </button>
+            <button type="button" class="step-btn" id="mech-step-3" onclick="setMechStep(3)">
+              <span class="index-num">04</span>
+              <span id="mech-step-label-3">Final Product: Linear HDPE vs. 1-Butene</span>
+            </button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="mech-svg" viewBox="0 0 620 250" role="img" aria-label="Diagram of Ziegler catalyst coordination-insertion mechanism versus nickel elimination">
+              <!-- Populated dynamically by JS -->
+            </svg>
+            <div class="aside-box" id="mech-caption" style="margin-top: 0;">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: NATTA, TACTICITY & COMMERCIAL POLYMERS -->
+    <section id="tacticity" class="study-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill">Stereospecific Polymerization</span>
+          <span class="dossier-meta">X-Ray Diffraction · Tacticity · Moplen &amp; Elastomers</span>
+        </div>
+        <button type="button" class="btn-reviewed" id="review-btn-tacticity" onclick="toggleSectionReviewed('tacticity')">
+          Mark Section Reviewed
+        </button>
+      </div>
+
+      <h2>Natta’s Stereochemistry: Ordering Chains in Three Dimensions</h2>
+
+      <div class="lab-split-equal">
+        <!-- Interactive Polymer Tacticity Explorer -->
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="tag-chip">Interactive Chain Studio</span>
+            <h3 style="margin-top: var(--space-xs);">Polypropylene Tacticity &amp; Natta Projections</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Select a stereochemical arrangement—named by Natta’s wife, Rosita Beati—or his later elastomer breakthroughs to inspect side-group orientation, crystallinity, and industrial uses.
+            </p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Select polymer stereochemistry">
+            <button type="button" class="btn-secondary btn-toggle active" id="tac-iso" onclick="setTacticity('isotactic')">Isotactic PP</button>
+            <button type="button" class="btn-secondary btn-toggle" id="tac-syn" onclick="setTacticity('syndiotactic')">Syndiotactic PP</button>
+            <button type="button" class="btn-secondary btn-toggle" id="tac-ata" onclick="setTacticity('atactic')">Atactic PP</button>
+            <button type="button" class="btn-secondary btn-toggle" id="tac-elast" onclick="setTacticity('elastomer')">cis-1,4 &amp; EP Rubbers</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="tacticity-svg" viewBox="0 0 600 220" role="img" aria-label="Natta projection diagram showing polymer backbone and substituent stereochemistry">
+              <!-- Populated dynamically by JS -->
+            </svg>
+            <div id="tacticity-metrics" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="aside-box" id="tacticity-detail">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Narrative Context on Natta's Research & Industrialization -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p>
+            Giulio Natta entered macromolecular science through physics as much as chemistry. Starting in the 1920s and 1930s, he pioneered <strong>X-ray and electron diffraction</strong> to map the crystal lattices of inorganic solids, catalysts, and high polymers (from 1934). In the 1930s and 1940s, his kinetic studies improved methanol synthesis (breaking Germany’s monopoly with Montecatini) and enabled Italy’s first synthetic rubber plant in Ferrara (1938), where he achieved the extractive distillation separating butadiene from 1-butadiene.
+          </p>
+          <p>
+            After Karl Ziegler disclosed his organometallic ethylene catalysts to Montecatini in 1952 (where Natta served as consultant), Natta recognized their stereospecific potential for higher α-olefins such as propylene. On <strong>11 March 1954</strong>, his Milan team isolated a highly crystalline polypropylene whose methyl groups all pointed in the same spatial direction along the zig-zag backbone.
+          </p>
+          <p>
+            Using X-ray diffractometry, Natta determined the exact helical chain arrangement inside these new crystalline lattices. By 1957, Montecatini launched the world’s first industrial production of isotactic polypropylene in Ferrara under four commercial brands:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trade Name</th>
+                  <th>Form</th>
+                  <th>Material Class</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Moplen</strong></td>
+                  <td>Molded thermoplastic</td>
+                  <td>Isotactic polypropylene</td>
+                </tr>
+                <tr>
+                  <td><strong>Meraklon</strong></td>
+                  <td>Synthetic textile fiber</td>
+                  <td>Isotactic polypropylene</td>
+                </tr>
+                <tr>
+                  <td><strong>Merakrin</strong></td>
+                  <td>Monofilament</td>
+                  <td>Isotactic polypropylene</td>
+                </tr>
+                <tr>
+                  <td><strong>Moplefan</strong></td>
+                  <td>Packaging film</td>
+                  <td>Isotactic polypropylene</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Natta’s later research extended stereoregulation to <em>cis</em>-1,4-polybutadiene elastomers of high steric purity, saturated ethylene–propylene copolymers and vulcanizable unsaturated terpolymers, crystalline alternating copolymers, non-hydrocarbon stereoregular polymers, and asymmetric syntheses generating optically active macromolecules from optically inactive monomers—mirroring biological stereoselectivity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: HONORS, ACADEMIES & INSTITUTIONAL LEGACY -->
+    <section id="honors" class="study-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill">Recognition &amp; Output</span>
+          <span class="dossier-meta">Awards · Academies · Patents &amp; Publications</span>
+        </div>
+        <button type="button" class="btn-reviewed" id="review-btn-honors" onclick="toggleSectionReviewed('honors')">
+          Mark Section Reviewed
+        </button>
+      </div>
+
+      <h2>Scientific Standing, Major Medals, and Global Recognition</h2>
+      <p>
+        Both laureates bridged pure academic theory and large-scale chemical engineering. Natta’s output spanned over 700 published papers (around 500 on stereoregular polymers) and extensive international patents; Ziegler’s patents enabled the 40-million-DM Ziegler Fund supporting the Max Planck Institute in Mülheim.
+      </p>
+
+      <div class="honors-grid">
+        <div class="figure-card">
+          <span class="tag-chip slate">Karl Ziegler · Selected Honors</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-md);">Medals, Orders &amp; Fellowships</h3>
+          <ul class="honors-list">
+            <li><span class="honor-yr">1935</span><span>Liebig-Denkmünze Medal (German Chemical Society) for multi-membered rings and tri-valent carbon radicals</span></li>
+            <li><span class="honor-yr">1953</span><span>Carl Duisberg Plakette (Gesellschaft Deutscher Chemiker)</span></li>
+            <li><span class="honor-yr">1955</span><span>Lavoisier Medal (Société Chimique de France)</span></li>
+            <li><span class="honor-yr">1958</span><span>Carl Engler Medal (German Society for Petroleum Science and Coal Chemistry)</span></li>
+            <li><span class="honor-yr">1960</span><span>Werner von Siemens Ring (jointly with Otto Bayer and Walter Reppe)</span></li>
+            <li><span class="honor-yr">1963</span><span>Nobel Prize in Chemistry (with Giulio Natta)</span></li>
+            <li><span class="honor-yr">1964</span><span>Swinburne Medal (London); Grand Merit Cross with Star and Sash (FRG)</span></li>
+            <li><span class="honor-yr">1969</span><span>Grand Federal Cross of Merit; Pour le Mérite for Sciences and Arts (succeeding Otto Hahn)</span></li>
+            <li><span class="honor-yr">1971</span><span>Foreign Member of the Royal Society (London); Wilhelm Exner Medal (Vienna); Carl-Dietrich-Harries-Plakette</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-chip">Giulio Natta · Selected Honors</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-md);">Medals, Academies &amp; Doctorates</h3>
+          <ul class="honors-list">
+            <li><span class="honor-yr">1955</span><span>National Member of the Accademia dei Lincei (plus Istituto Lombardo &amp; Turin Academy)</span></li>
+            <li><span class="honor-yr">1960–62</span><span>Gold Medal of Milan (1960); Italian Republic Gold Medal &amp; Synthetic Rubber Gold Medal (1961); Belgian STAS Medal (1962)</span></li>
+            <li><span class="honor-yr">1963</span><span>Nobel Prize in Chemistry; SPE Gold Medal (NY); Perrin &amp; Lavoisier Medals (France); Perkin Gold Medal (UK); Mainz Hon. Doctorate</span></li>
+            <li><span class="honor-yr">1964</span><span>Foreign Associate, Académie des Sciences (Paris); Union of Italian Chemists Gold Medal; Genoa &amp; Brooklyn Poly Hon. Doctorates</span></li>
+            <li><span class="honor-yr">1965–66</span><span>Louvain Hon. Doctorate &amp; Int. Academy of Astronautics (1965); Foreign Member, USSR Academy of Sciences (1966)</span></li>
+            <li><span class="honor-yr">1969</span><span>Lomonosov Gold Medal (Moscow Academy of Sciences)</span></li>
+            <li><span class="honor-yr">1970–71</span><span>Chemical Society of London Hon. Member (1970); Carl-Dietrich-Harries-Plakette, FIDIIS Medal &amp; ESPCI Paris Hon. Doctorate (1971)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: ACTIVE-RECALL FLASHCARDS -->
+    <section id="flashcards" class="study-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill">Active Recall</span>
+          <span class="dossier-meta">10 Essential Concepts · Self-Rated Mastery</span>
+        </div>
+        <div class="dossier-meta" id="fc-mastered-count">0 / 10 mastered</div>
+      </div>
+
+      <h2>Key Concepts &amp; Terminology Flashcards</h2>
+
+      <div class="flashcard-shell">
+        <div class="flashcard-face" id="flashcard-face">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag-chip slate" id="fc-category">Catalysis</span>
+            <span class="dossier-meta" id="fc-index">Card 1 of 10</span>
+          </div>
+          <div>
+            <div class="flashcard-term" id="fc-term">Loading card…</div>
+            <div class="flashcard-answer" id="fc-answer" hidden></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <button type="button" class="btn-primary" id="fc-flip-btn" onclick="flipFlashcard()">Show Answer</button>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="fc-needs-review-btn" onclick="rateFlashcard('review')">Review Again</button>
+              <button type="button" class="btn-secondary" id="fc-know-btn" onclick="rateFlashcard('mastered')">Mark Mastered</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="aside-box" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="control-group">
+            <span class="control-label">Deck Filter</span>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary btn-toggle active" id="fc-filter-all" onclick="setFlashcardFilter('all')">All Cards (10)</button>
+              <button type="button" class="btn-secondary btn-toggle" id="fc-filter-review" onclick="setFlashcardFilter('review')">Needs Review</button>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn-secondary" style="flex: 1;" onclick="stepFlashcard(-1)">Previous Card</button>
+            <button type="button" class="btn-secondary" style="flex: 1;" onclick="stepFlashcard(1)">Next Card</button>
+          </div>
+          <p id="fc-status-note" style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+            Flip each card to test your recall before rating whether you have mastered the term.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 06: 8-QUESTION MASTERY QUIZ -->
+    <section id="quiz" class="study-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-pill">Mastery Check</span>
+          <span class="dossier-meta">8 Multiple-Choice Questions · Instant Explanations</span>
+        </div>
+        <span class="dossier-meta" id="quiz-summary-badge">0 of 8 answered</span>
+      </div>
+
+      <h2>Test Your Understanding of the 1963 Nobel Breakthroughs</h2>
+
+      <div class="quiz-stack" id="quiz-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sources</span>
+          <span class="dossier-meta">Historical &amp; Biographical Grounding</span>
+        </div>
+      </div>
+      <p style="max-width: 80ch;">
+        Compiled from official Nobel Foundation records on NobelPrize.org (<em>Giulio Natta – Biographical</em>, <em>Giulio Natta – Facts</em>, <em>Karl Ziegler – Biographical</em>, and <em>Karl Ziegler – Facts</em>, originally published in <em>Nobel Lectures, Chemistry 1963–1970</em>, Elsevier Publishing Company, Amsterdam, 1972) and the biographical articles for Giulio Natta and Karl Ziegler on Wikipedia.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ---------- DATA DEFINITIONS (Backtick literals only) ----------
+
+    const TIMELINE_DATA = [
+      {
+        id: `tl-1898`,
+        year: `1898`,
+        who: `ziegler`,
+        era: `early`,
+        whoLabel: `Karl Ziegler`,
+        title: `Born in Helsa near Kassel`,
+        summary: `Karl Waldemar Ziegler was born on 26 November 1898 as the second son of Lutheran minister Karl Ziegler and Luise Rall Ziegler. An introductory physics book sparked home experimentation beyond his high school curriculum.`
+      },
+      {
+        id: `tl-1903`,
+        year: `1903`,
+        who: `natta`,
+        era: `early`,
+        whoLabel: `Giulio Natta`,
+        title: `Born in Imperia, Italy`,
+        summary: `Giulio Natta was born on 26 February 1903 into a well-to-do family in Imperia. After briefly studying pure mathematics at Genoa, he moved to engineering and chemistry.`
+      },
+      {
+        id: `tl-1920`,
+        year: `1920`,
+        who: `ziegler`,
+        era: `early`,
+        whoLabel: `Karl Ziegler`,
+        title: `Ph.D. at Marburg under Karl von Auwers`,
+        summary: `After WWI front-line military service in 1918, Ziegler completed his doctorate in 1920 on semibenzole and related compounds, quickly moving into free-radical research (1,2,4,5-tetraphenylallyl in 1923; pentaphenylcyclopentadienyl in 1925).`
+      },
+      {
+        id: `tl-1924`,
+        year: `1924`,
+        who: `natta`,
+        era: `early`,
+        whoLabel: `Giulio Natta`,
+        title: `Chemical Engineering Degree at Politecnico di Milano`,
+        summary: `Natta graduated in Chemical Engineering at Milan Polytechnic in 1924 and passed the teaching qualification examinations in 1927, pioneering X-ray and electron diffraction of crystalline solids.`
+      },
+      {
+        id: `tl-1927`,
+        year: `1927–1930`,
+        who: `ziegler`,
+        era: `early`,
+        whoLabel: `Karl Ziegler`,
+        title: `Organoalkali Additions & Organolithium Synthesis`,
+        summary: `At Heidelberg, Ziegler observed phenylisopropyl potassium adding across stilbene and successively adding butadiene (1927)—a precursor to living polymerization—and synthesized lithium alkyls via metal–halogen exchange (1930).`
+      },
+      {
+        id: `tl-1933`,
+        year: `1933–1935`,
+        who: `both`,
+        era: `mid`,
+        whoLabel: `Parallel Milestones`,
+        title: `Ruggli–Ziegler Dilution Rings & Natta’s Polymer X-Rays`,
+        summary: `Ziegler published his 1933 method for C₁₄–C₃₃ macrocyclic rings (earning the 1935 Liebig Medal), while Natta directed General Chemistry at Pavia (1933–1935) and began applying X-ray diffraction to high organic polymers in 1934.`
+      },
+      {
+        id: `tl-1938`,
+        year: `1938`,
+        who: `natta`,
+        era: `mid`,
+        whoLabel: `Giulio Natta`,
+        title: `Milan Polytechnic Chair & Ferrara Synthetic Rubber`,
+        summary: `Natta became head of Industrial Chemistry at Milan Polytechnic after Mario Giacomo Levi was forced out under Fascist racial laws. That same year he began studying olefin polymerization and helped launch Italy’s first synthetic rubber plant in Ferrara.`
+      },
+      {
+        id: `tl-1943`,
+        year: `1943`,
+        who: `ziegler`,
+        era: `mid`,
+        whoLabel: `Karl Ziegler`,
+        title: `Appointed Director at Mülheim/Ruhr`,
+        summary: `Ziegler succeeded Franz Fischer as Director of the Kaiser-Wilhelm-Institut (later Max-Planck-Institut) für Kohlenforschung in Mülheim, gaining access to cheap coal-gas ethylene.`
+      },
+      {
+        id: `tl-1947`,
+        year: `1947`,
+        who: `natta`,
+        era: `break`,
+        whoLabel: `Giulio Natta`,
+        title: `U.S. Petrochemistry Tour with Pier Giustiniani`,
+        summary: `Natta and Montecatini director Pier Giustiniani visited the United States, returning with funding to build a dedicated advanced chemical research center at Milan Polytechnic.`
+      },
+      {
+        id: `tl-1952`,
+        year: `1952–1953`,
+        who: `both`,
+        era: `break`,
+        whoLabel: `Convergence`,
+        title: `Ziegler’s TiCl₃ Catalyst & Disclosure to Montecatini`,
+        summary: `After resolving the “Nickel Effect” (trace Ni causing 1-butene elimination), Ziegler and H. Breil discovered TiCl₃ + Et₂AlCl polymerized ethylene into linear HDPE at 1 atm. Ziegler disclosed the catalyst system to Montecatini in 1952.`
+      },
+      {
+        id: `tl-1954`,
+        year: `11 Mar 1954`,
+        who: `natta`,
+        era: `break`,
+        whoLabel: `Giulio Natta`,
+        title: `Discovery of Isotactic Polypropylene`,
+        summary: `Extending Ziegler’s organometallic catalysts to propylene, Natta’s team isolated a highly ordered crystalline polymer—named “isotactic” by his wife, Rosita Beati.`
+      },
+      {
+        id: `tl-1957`,
+        year: `1957`,
+        who: `natta`,
+        era: `late`,
+        whoLabel: `Giulio Natta`,
+        title: `Industrial Scale-Up at Ferrara (Moplen)`,
+        summary: `Montecatini began the world’s first industrial production of isotactic polypropylene in Ferrara, marketed as Moplen plastic, Meraklon fiber, Merakrin monofilament, and Moplefan film.`
+      },
+      {
+        id: `tl-1963`,
+        year: `Dec 1963`,
+        who: `both`,
+        era: `late`,
+        whoLabel: `Joint Laureates`,
+        title: `Nobel Prize in Chemistry in Stockholm`,
+        summary: `Ziegler and Natta shared the 1963 Nobel Prize in Chemistry equally. Diagnosed with Parkinson’s disease in 1956, Natta was assisted in delivering his lecture by his son Giuseppe and four colleagues.`
+      },
+      {
+        id: `tl-1973`,
+        year: `1973 & 1979`,
+        who: `both`,
+        era: `late`,
+        whoLabel: `Legacy`,
+        title: `Passing of Ziegler (1973) and Natta (1979)`,
+        summary: `Ziegler died in Mülheim on 12 August 1973 after falling ill on a 1972 eclipse cruise; Natta died in Bergamo on 2 May 1979 at age 76.`
+      }
+    ];
+
+    const MECH_DATA = {
+      titanium: {
+        steps: [
+          {
+            title: `1. Catalyst Activation (TiCl₃ + Et₂AlCl)`,
+            caption: `Diethylaluminum chloride (Et₂AlCl) transfers an ethyl group onto a titanium center on the TiCl₃ crystal surface, creating a reactive titanium–carbon active site with an open coordination vacancy.`
+          },
+          {
+            title: `2. Ethylene Coordination at Low Pressure`,
+            caption: `Unlike older free-radical processes requiring extreme pressure, ethylene (CH₂=CH₂) at atmospheric pressure is drawn to the electron-deficient metal center and binds cleanly.`
+          },
+          {
+            title: `3. Migratory Insertion (“Wedging” Growth)`,
+            caption: `The coordinated ethylene monomer wedges itself between the metal atom and the growing polymer chain, lengthening the linear carbon chain by two carbons per cycle.`
+          },
+          {
+            title: `4. Rapid Propagation → Linear HDPE (MW > 30,000)`,
+            caption: `Because titanium suppresses premature R₂AlH elimination, thousands of ethylene units insert sequentially—depositing dense, linear, high-molecular-weight polyethylene (MW > 30,000).`
+          }
+        ]
+      },
+      nickel: {
+        steps: [
+          {
+            title: `1. Aluminum Alkyl + Trace Nickel Impurity`,
+            caption: `During coal-gas ethylene experiments at Mülheim, trace nickel salts inadvertently contaminated the aluminum alkyl reactor vessel.`
+          },
+          {
+            title: `2. First Ethylene Insertion Forms a Butyl Chain`,
+            caption: `Ethylene inserts once into an aluminum–ethyl bond, producing a four-carbon butyl chain attached to the metal center.`
+          },
+          {
+            title: `3. Premature R₂AlH (β-Hydride) Elimination`,
+            caption: `Instead of allowing continued chain growth, the nickel contaminant dramatically accelerates elimination of R₂AlH, severing the four-carbon chain immediately.`
+          },
+          {
+            title: `4. Anomalous Result → Only 1-Butene Dimer`,
+            caption: `Almost the sole product was ethylene’s dimer, 1-butene. Recognizing why nickel halted growth led Ziegler to test Cr, Zr, and Ti to achieve the opposite effect.`
+          }
+        ]
+      }
+    };
+
+    const TACTICITY_DATA = {
+      isotactic: {
+        name: `Isotactic Polypropylene`,
+        coinedNote: `Coined by Rosita Beati (“iso-” = same side)`,
+        crystallinity: `High (Ordered Helices)`,
+        properties: `Rigid, high-strength thermoplastic`,
+        commercial: `Moplen, Meraklon, Merakrin, Moplefan`,
+        summary: `All pendant methyl (–CH₃) groups sit on the exact same side of the planar zig-zag carbon backbone. Because the chains pack tightly into regular helical crystal lattices (verified by Natta’s X-ray diffraction), isotactic polypropylene is strong, heat-resistant, and spinnable into fibers.`,
+        orientations: [1, 1, 1, 1, 1, 1]
+      },
+      syndiotactic: {
+        name: `Syndiotactic Polypropylene`,
+        coinedNote: `Coined by Rosita Beati (“syndio-” = alternating)`,
+        crystallinity: `Ordered Crystalline Symmetry`,
+        properties: `Regularly alternating steric structure`,
+        commercial: `Specialty stereoregular polymers`,
+        summary: `Pendant methyl (–CH₃) groups alternate regularly from front to back along every consecutive chiral carbon in the polymer chain. This regular alternation also creates a sterically ordered, crystallizable architecture distinct from isotactic helices.`,
+        orientations: [1, -1, 1, -1, 1, -1]
+      },
+      atactic: {
+        name: `Atactic Polypropylene`,
+        coinedNote: `Coined by Rosita Beati (“a-” = without order)`,
+        crystallinity: `Amorphous (Non-Crystalline)`,
+        properties: `Soft, flexible, non-ordered`,
+        commercial: `Sealants, modifiers, non-structural uses`,
+        summary: `Methyl (–CH₃) groups are distributed randomly on either side of the backbone. Without steric regularity, chains cannot pack efficiently into a crystal lattice—yielding a soft, amorphous material rather than a structural plastic.`,
+        orientations: [1, -1, -1, 1, -1, 1]
+      },
+      elastomer: {
+        name: `cis-1,4-Polybutadiene & Ethylene–Propylene Rubbers`,
+        coinedNote: `Natta’s Post-1954 Elastomer Syntheses`,
+        crystallinity: `Stereoregular / Amorphous Elastomer`,
+        properties: `High steric purity & vulcanizable`,
+        commercial: `Saturated synthetic rubbers (EPDM/EPM)`,
+        summary: `Natta synthesized synthetic elastomers in two ways: polymerizing butadiene into cis-1,4 chains of very high steric purity, and copolymerizing ethylene with propylene (introducing small amounts of unsaturated diene monomers in terpolymers so the saturated rubber could be vulcanized like natural rubber).`,
+        orientations: [0, 0, 0, 0, 0, 0]
+      }
+    };
+
+    const FLASHCARDS_DATA = [
+      {
+        term: `Ziegler–Natta Catalyst`,
+        category: `Catalysis`,
+        answer: `An organometallic mixed catalyst system—typically combining a transition-metal halide such as TiCl₃ with an organoaluminum co-catalyst like Et₂AlCl—that polymerizes olefins at atmospheric pressure with high stereospecific control.`
+      },
+      {
+        term: `The “Nickel Effect” (1953)`,
+        category: `Discovery`,
+        answer: `Ziegler’s observation at Mülheim that trace nickel salts in an ethylene–aluminum alkyl reaction promoted premature R₂AlH elimination, stopping growth at the dimer 1-butene—which inspired testing Cr, Zr, and Ti to accelerate chain growth instead.`
+      },
+      {
+        term: `Isotactic Polymer`,
+        category: `Stereochemistry`,
+        answer: `A stereoregular polymer in which all pendant side groups (such as –CH₃ in polypropylene) are oriented on the same side of the polymer backbone, enabling dense crystallization and high strength.`
+      },
+      {
+        term: `Syndiotactic vs. Atactic`,
+        category: `Terminology`,
+        answer: `Syndiotactic chains have side groups alternating regularly from side to side; atactic chains have random, sterically non-ordered side-group placement. All three tacticity terms were coined by Natta’s wife, Rosita Beati.`
+      },
+      {
+        term: `11 March 1954`,
+        category: `Milestone`,
+        answer: `The date Giulio Natta’s group in Milan first obtained crystalline isotactic polypropylene using variants of Ziegler’s organometallic catalysts.`
+      },
+      {
+        term: `Moplen, Meraklon, Merakrin & Moplefan`,
+        category: `Industry`,
+        answer: `The four commercial brands launched by Montecatini after opening the world’s first industrial isotactic polypropylene plant in Ferrara in 1957 (plastic, fiber, monofilament, and packaging film).`
+      },
+      {
+        term: `Ruggli–Ziegler Dilution Principle (1933)`,
+        category: `Organic Synthesis`,
+        answer: `Ziegler’s technique of running reactions with alkali-metal amine salts at high dilution so long-chain dinitriles undergo intramolecular cyclization over intermolecular polymerization, giving C₁₄–C₃₃ ketones (e.g., muscone) in 60–80% yield.`
+      },
+      {
+        term: `Organolithium Synthesis (1930)`,
+        category: `Organometallics`,
+        answer: `Ziegler’s direct preparation of lithium alkyls and aryls from metallic lithium and halogenated hydrocarbons via metal–halogen exchange—creating one of synthetic organic chemistry’s most versatile reagents.`
+      },
+      {
+        term: `Forerunners of Living Polymerization (1927)`,
+        category: `Polymer History`,
+        answer: `Ziegler’s observation that phenylisopropyl potassium changed color (red to yellow) when adding across stilbene and could successively add butadiene while preserving an active organopotassium chain end.`
+      },
+      {
+        term: `Ethylene–Propylene Terpolymers & cis-1,4-Polybutadiene`,
+        category: `Elastomers`,
+        answer: `Natta’s two routes to synthetic elastomers: polymerizing butadiene with high cis-1,4 steric purity, and adding minor unsaturated monomer units to ethylene–propylene copolymers so they could undergo sulfur vulcanization.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `What was the exact motivation cited for Karl Ziegler and Giulio Natta’s shared 1963 Nobel Prize in Chemistry?`,
+        options: [
+          `For inventing high-pressure free-radical vulcanization of natural rubber`,
+          `For their discoveries in the field of the chemistry and technology of high polymers`,
+          `For isolating triphenylmethyl radicals and synthesizing muscone`,
+          `For discovering X-ray crystallography of inorganic salts`
+        ],
+        correct: 1,
+        rationale: `The Nobel Foundation awarded the 1963 Chemistry Prize jointly (1/2 each) to Ziegler and Natta “for their discoveries in the field of the chemistry and technology of high polymers.”`
+      },
+      {
+        q: `In Ziegler’s Mülheim experiments, what anomalous product formed when trace nickel salts contaminated his ethylene–aluminum alkyl reaction?`,
+        options: [
+          `Cross-linked bakelite resin`,
+          `Isotactic polypropylene`,
+          `1-Butene (the dimer of ethylene)`,
+          `Methanol from coal gas`
+        ],
+        correct: 2,
+        rationale: `Trace nickel promoted premature R₂AlH elimination, halting chain growth after one addition so that 1-butene—ethylene’s dimer—was almost the sole product.`
+      },
+      {
+        q: `Which transition-metal halide did Karl Ziegler and his student H. Breil pair with Et₂AlCl to produce linear high-density polyethylene (MW > 30,000) at atmospheric pressure?`,
+        options: [
+          `Nickel(II) chloride (NiCl₂)`,
+          `Titanium trichloride (TiCl₃)`,
+          `Iron pentacarbonyl`,
+          `Lithium bromide`
+        ],
+        correct: 1,
+        rationale: `After screening Cr, Zr, and Ti salts, Ziegler and H. Breil found TiCl₃ + Et₂AlCl suppressed elimination and enormously accelerated chain growth at atmospheric pressure.`
+      },
+      {
+        q: `Who coined the terms “isotactic,” “atactic,” and “syndiotactic” for the stereoregular polymers discovered in Milan?`,
+        options: [
+          `Karl Ziegler during his 1963 Nobel lecture`,
+          `Pier Giustiniani, director of Montecatini`,
+          `Rosita Beati, Giulio Natta’s wife and a literature graduate`,
+          `Karl von Auwers at the University of Marburg`
+        ],
+        correct: 2,
+        rationale: `Natta’s wife, Rosita Beati (whom he married in 1935), was a graduate in literature who coined the Greek-rooted terms isotactic, atactic, and syndiotactic.`
+      },
+      {
+        q: `What major industrial milestone occurred in 1957 at Montecatini’s Ferrara plant?`,
+        options: [
+          `The first commercial synthesis of organolithium reagents`,
+          `The world’s first industrial-scale production of isotactic polypropylene (marketed as Moplen)`,
+          `The founding of the Max Planck Institute for Coal Research`,
+          `The first extraction of natural rubber from coal gas`
+        ],
+        correct: 1,
+        rationale: `Following Natta’s 11 March 1954 discovery, Montecatini began industrial production of isotactic polypropylene in Ferrara in 1957 under names including Moplen, Meraklon, Merakrin, and Moplefan.`
+      },
+      {
+        q: `Which analytical technique did Giulio Natta pioneer from the 1920s and 1930s to determine the exact chain arrangement inside crystalline polymers?`,
+        options: [
+          `X-ray and electron diffraction`,
+          `Mass spectrometry of coal tar`,
+          `Nuclear magnetic resonance at liquid helium temperatures`,
+          `Electrochemical titration`
+        ],
+        correct: 0,
+        rationale: `Natta began his career studying solids, catalysts, and (from 1934) high polymers via X-ray and electron diffraction, later mapping the helical lattice of isotactic polypropylene.`
+      },
+      {
+        q: `Why did Giulio Natta require the assistance of his son Giuseppe and four colleagues to present his 1963 Nobel lecture in Stockholm?`,
+        options: [
+          `He was recovering from a laboratory explosion at Politecnico di Milano`,
+          `He had been diagnosed with Parkinson’s disease in 1956, which had progressed by 1963`,
+          `He was simultaneously directing the Ferrara factory launch`,
+          `He refused to travel without his Italian research team`
+        ],
+        correct: 1,
+        rationale: `Natta was diagnosed with Parkinson’s disease in 1956; by 1963, the condition had progressed to the point where his son and four colleagues assisted him at the Nobel ceremonies.`
+      },
+      {
+        q: `Before his polymer breakthrough, how did Ziegler solve the problem of synthesizing many-membered carbon rings (C₁₄–C₃₃) in 60–80% yield?`,
+        options: [
+          `By heating ethylene to 2,000 atmospheres`,
+          `By running alkali-metal amine cyclizations at high dilution (the Ruggli–Ziegler dilution principle)`,
+          `By irradiating butadiene with ultraviolet light`,
+          `By extractive distillation of coal gas`
+        ],
+        correct: 1,
+        rationale: `In 1933, Ziegler showed that high dilution favors intramolecular cyclization of long-chain dinitriles over competing intermolecular reactions, yielding macrocyclic ketones like muscone.`
+      }
+    ];
+
+    // ---------- APPLICATION STATE ----------
+
+    let appState = {
+      tlWho: `all`,
+      tlEra: `all`,
+      tlSelectedId: `tl-1954`,
+      mechMode: `titanium`,
+      mechStep: 0,
+      tacticity: `isotactic`,
+      reviewedSections: { bio: false, catalysis: false, tacticity: false, honors: false },
+      fcIndex: 0,
+      fcFlipped: false,
+      fcFilter: `all`,
+      fcMastery: {}, // index -> 'mastered' | 'review'
+      quizAnswers: {} // qIndex -> chosenOptionIndex
+    };
+
+    // ---------- PERSISTENCE HELPERS ----------
+
+    function updateSaveStatus(text) {
+      const el = document.getElementById(`save-status`);
+      if (el) el.textContent = text;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          updateSaveStatus(`Progress saved`);
+        } catch (err) {
+          updateSaveStatus(`Session active`);
+        }
+      }
+    }
+
+    // ---------- PROGRESS & REVIEWED SECTIONS ----------
+
+    function renderProgress() {
+      const keys = Object.keys(appState.reviewedSections);
+      let doneCount = 0;
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const isDone = Boolean(appState.reviewedSections[k]);
+        if (isDone) doneCount++;
+        const btn = document.getElementById(`review-btn-` + k);
+        if (btn) {
+          if (isDone) {
+            btn.classList.add(`is-done`);
+            btn.textContent = `Reviewed ✓`;
+          } else {
+            btn.classList.remove(`is-done`);
+            btn.textContent = `Mark Section Reviewed`;
+          }
+        }
+      }
+      const secText = document.getElementById(`sections-progress-text`);
+      if (secText) secText.textContent = doneCount + ` / ` + keys.length;
+      const secFill = document.getElementById(`sections-progress-fill`);
+      if (secFill) secFill.style.width = Math.round((doneCount / keys.length) * 100) + `%`;
+
+      // Quiz score
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[i] !== undefined) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_DATA[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+      const qScore = document.getElementById(`quiz-score-text`);
+      if (qScore) qScore.textContent = correctCount + ` / ` + QUIZ_DATA.length;
+      const qBadge = document.getElementById(`quiz-summary-badge`);
+      if (qBadge) qBadge.textContent = answeredCount + ` of ` + QUIZ_DATA.length + ` answered · ` + correctCount + ` correct`;
+    }
+
+    function toggleSectionReviewed(sectionKey) {
+      appState.reviewedSections[sectionKey] = !appState.reviewedSections[sectionKey];
+      renderProgress();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.reviewedSections = { bio: false, catalysis: false, tacticity: false, honors: false };
+      appState.fcMastery = {};
+      appState.quizAnswers = {};
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderProgress();
+      renderFlashcard();
+      renderQuiz();
+      persistState();
+      updateSaveStatus(`Progress cleared`);
+    }
+
+    // ---------- SECTION 01: TIMELINE ----------
+
+    function setTimelineWho(who) {
+      appState.tlWho = who;
+      [`all`, `ziegler`, `natta`, `both`].forEach(function(k) {
+        const b = document.getElementById(`tl-who-` + k);
+        if (b) b.classList.toggle(`active`, k === who);
+      });
+      renderTimeline();
+      persistState();
+    }
+
+    function setTimelineEra(era) {
+      appState.tlEra = era;
+      [`all`, `early`, `mid`, `break`, `late`].forEach(function(k) {
+        const b = document.getElementById(`tl-era-` + k);
+        if (b) b.classList.toggle(`active`, k === era);
+      });
+      renderTimeline();
+      persistState();
+    }
+
+    function selectTimelineItem(id) {
+      appState.tlSelectedId = id;
+      renderTimeline();
+      persistState();
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById(`timeline-list`);
+      const detailEl = document.getElementById(`timeline-detail`);
+      if (!listEl || !detailEl) return;
+
+      const filtered = TIMELINE_DATA.filter(function(item) {
+        const matchWho = appState.tlWho === `all` || item.who === appState.tlWho;
+        const matchEra = appState.tlEra === `all` || item.era === appState.tlEra;
+        return matchWho && matchEra;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="aside-box"><p>No milestones match this combination of filters. Select <strong>All Years</strong> or <strong>All Milestones</strong> to broaden the timeline.</p></div>`;
+        detailEl.innerHTML = `<span class="tag-chip slate">No match</span><h3>Adjust Filters</h3><p>Use the toolbar above to view milestones across both careers.</p>`;
+        return;
+      }
+
+      let selected = filtered.find(function(x) { return x.id === appState.tlSelectedId; });
+      if (!selected) {
+        selected = filtered[0];
+        appState.tlSelectedId = selected.id;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const item = filtered[i];
+        const isSel = item.id === selected.id;
+        const chipClass = item.who === `ziegler` ? `slate` : (item.who === `both` ? `pine` : ``);
+        html += `<button type="button" class="timeline-item who-` + item.who + (isSel ? ` selected` : ``) + `" onclick="selectTimelineItem('` + item.id + `')">` +
+          `<span class="tl-year">` + item.year + `</span>` +
+          `<span class="tl-title">` + item.title + `</span>` +
+          `<span class="tag-chip ` + chipClass + `">` + item.whoLabel + `</span>` +
+        `</button>`;
+      }
+      listEl.innerHTML = html;
+
+      const selChipClass = selected.who === `ziegler` ? `slate` : (selected.who === `both` ? `pine` : ``);
+      detailEl.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">` +
+          `<span class="tag-chip ` + selChipClass + `">` + selected.whoLabel + `</span>` +
+          `<span class="dossier-meta">` + selected.year + `</span>` +
+        `</div>` +
+        `<h3>` + selected.title + `</h3>` +
+        `<p>` + selected.summary + `</p>`;
+    }
+
+    // ---------- SECTION 02: MECHANISM LAB ----------
+
+    function setMechMode(mode) {
+      appState.mechMode = mode;
+      const tiBtn = document.getElementById(`mech-mode-ti`);
+      const niBtn = document.getElementById(`mech-mode-ni`);
+      if (tiBtn) tiBtn.classList.toggle(`active`, mode === `titanium`);
+      if (niBtn) niBtn.classList.toggle(`active`, mode === `nickel`);
+      renderMechanism();
+      persistState();
+    }
+
+    function setMechStep(stepIdx) {
+      appState.mechStep = stepIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`mech-step-` + i);
+        if (btn) btn.classList.toggle(`active`, i === stepIdx);
+      }
+      renderMechanism();
+      persistState();
+    }
+
+    function renderMechanism() {
+      const svg = document.getElementById(`mech-svg`);
+      const cap = document.getElementById(`mech-caption`);
+      if (!svg || !cap) return;
+
+      const mode = appState.mechMode;
+      const step = appState.mechStep;
+      const modeObj = MECH_DATA[mode];
+      const stepObj = modeObj.steps[step];
+
+      for (let i = 0; i < 4; i++) {
+        const lbl = document.getElementById(`mech-step-label-` + i);
+        if (lbl) lbl.textContent = modeObj.steps[i].title;
+      }
+
+      cap.innerHTML = `<strong>` + stepObj.title + `:</strong> ` + stepObj.caption;
+
+      // Dynamic annotated vector diagram using CSS tokens only
+      const isTi = mode === `titanium`;
+      const metalLabel = isTi ? `Ti` : `Ni / Al`;
+      const metalFill = isTi ? `var(--data-1)` : `var(--data-4)`;
+      const badgeText = isTi ? `ATMOSPHERIC PRESSURE · 1 ATM` : `TRACE NICKEL CONTAMINANT`;
+
+      let svgContent = `
+        <rect x="8" y="8" width="604" height="234" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="24" y="34" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">` + badgeText + `</text>
+      `;
+
+      // Catalyst surface / complex base
+      svgContent += `
+        <rect x="24" y="176" width="220" height="44" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+        <text x="134" y="203" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">` + (isTi ? `TiCl₃ Crystal Lattice` : `Alkyl-Al + Trace Ni²⁺`) + `</text>
+        <circle cx="134" cy="144" r="24" fill="` + metalFill + `" />
+        <text x="134" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--on-primary)">` + metalLabel + `</text>
+      `;
+
+      if (isTi) {
+        if (step === 0) {
+          svgContent += `
+            <line x1="158" y1="144" x2="224" y2="144" stroke="var(--outline)" stroke-width="2" />
+            <rect x="224" y="128" width="76" height="32" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="262" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-primary-container)">–CH₂CH₃</text>
+            <circle cx="134" cy="86" r="18" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="164" y="90" font-family="var(--font-body)" font-size="12" fill="var(--secondary)">Open coordination site</text>
+            <text x="345" y="102" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Et₂AlCl alkylates TiCl₃</text>
+            <text x="345" y="122" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Active Ti–C bond ready for monomer</text>
+          `;
+        } else if (step === 1) {
+          svgContent += `
+            <line x1="158" y1="144" x2="224" y2="144" stroke="var(--outline)" stroke-width="2" />
+            <rect x="224" y="128" width="84" height="32" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="266" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">Polymer Chain</text>
+            <line x1="134" y1="120" x2="134" y2="86" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3" />
+            <rect x="86" y="54" width="96" height="32" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="134" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-primary-container)">CH₂=CH₂</text>
+            <text x="340" y="88" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">π-Complex Coordination</text>
+            <text x="340" y="108" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Ethylene docks at Ti without high pressure</text>
+          `;
+        } else if (step === 2) {
+          svgContent += `
+            <path d="M 150 78 Q 202 82 212 126" fill="none" stroke="var(--data-2)" stroke-width="2.5" />
+            <polygon points="212,128 205,118 218,118" fill="var(--data-2)" />
+            <rect x="86" y="52" width="90" height="30" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="131" y="72" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-primary-container)">CH₂–CH₂</text>
+            <line x1="158" y1="144" x2="218" y2="144" stroke="var(--outline)" stroke-width="2" />
+            <rect x="218" y="128" width="144" height="32" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="290" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--secondary)">–CH₂–CH₂–[Chain]</text>
+            <text x="382" y="92" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Migratory Insertion</text>
+            <text x="382" y="112" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Monomer wedges between Ti and chain</text>
+          `;
+        } else {
+          svgContent += `
+            <line x1="158" y1="144" x2="210" y2="144" stroke="var(--outline)" stroke-width="2" />
+            <polyline points="210,144 234,126 258,144 282,126 306,144 330,126 354,144 378,126 402,144 426,126 450,144 474,126 498,144" fill="none" stroke="var(--data-3)" stroke-width="3" />
+            <rect x="256" y="64" width="290" height="44" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1.5" />
+            <text x="401" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--positive)">Linear High-Density Polyethylene (HDPE)</text>
+            <text x="401" y="100" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">MW &gt; 30,000 · Unbranched crystalline chains</text>
+          `;
+        }
+      } else {
+        if (step === 0) {
+          svgContent += `
+            <line x1="158" y1="144" x2="220" y2="144" stroke="var(--outline)" stroke-width="2" />
+            <rect x="220" y="128" width="90" height="32" rx="4" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="265" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--error)">Ni Salt Trace</text>
+            <text x="340" y="110" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Contaminant Alters Reaction</text>
+            <text x="340" y="130" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Even trace nickel hijacks Al-alkyl growth</text>
+          `;
+        } else if (step === 1) {
+          svgContent += `
+            <line x1="158" y1="144" x2="216" y2="144" stroke="var(--outline)" stroke-width="2" />
+            <rect x="216" y="128" width="138" height="32" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="285" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">–CH₂–CH₂–CH₂–CH₃</text>
+            <text x="374" y="110" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Single Insertion (C₄)</text>
+            <text x="374" y="130" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Ethyl becomes a 4-carbon butyl group</text>
+          `;
+        } else if (step === 2) {
+          svgContent += `
+            <line x1="158" y1="144" x2="216" y2="144" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="187" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--error)">CUT</text>
+            <rect x="216" y="128" width="150" height="32" rx="4" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="291" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--error)">R₂AlH Elimination</text>
+            <text x="385" y="106" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--error)">Chain Termination</text>
+            <text x="385" y="126" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Hydrogen transfer detaches the C₄ chain</text>
+          `;
+        } else {
+          svgContent += `
+            <rect x="256" y="74" width="300" height="62" rx="4" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="406" y="98" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--error)">1-Butene (CH₂=CH–CH₂–CH₃)</text>
+            <text x="406" y="118" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">Dimer only · No polymer formed</text>
+            <text x="256" y="160" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Insight: Another metal might delay elimination!</text>
+          `;
+        }
+      }
+
+      svg.innerHTML = svgContent;
+    }
+
+    // ---------- SECTION 03: TACTICITY EXPLORER ----------
+
+    function setTacticity(mode) {
+      appState.tacticity = mode;
+      const map = {
+        isotactic: `tac-iso`,
+        syndiotactic: `tac-syn`,
+        atactic: `tac-ata`,
+        elastomer: `tac-elast`
+      };
+      Object.keys(map).forEach(function(k) {
+        const b = document.getElementById(map[k]);
+        if (b) b.classList.toggle(`active`, k === mode);
+      });
+      renderTacticity();
+      persistState();
+    }
+
+    function renderTacticity() {
+      const data = TACTICITY_DATA[appState.tacticity];
+      const svg = document.getElementById(`tacticity-svg`);
+      const metrics = document.getElementById(`tacticity-metrics`);
+      const detail = document.getElementById(`tacticity-detail`);
+      if (!svg || !metrics || !detail || !data) return;
+
+      metrics.innerHTML =
+        `<div><span class="control-label">Crystallinity</span><div style="font-weight:600; font-size:0.9rem;">` + data.crystallinity + `</div></div>` +
+        `<div><span class="control-label">Material Behavior</span><div style="font-weight:600; font-size:0.9rem;">` + data.properties + `</div></div>` +
+        `<div><span class="control-label">Applications</span><div style="font-weight:600; font-size:0.9rem;">` + data.commercial + `</div></div>`;
+
+      detail.innerHTML =
+        `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-xs);">` +
+          `<strong>` + data.name + `</strong>` +
+          `<span class="dossier-meta">` + data.coinedNote + `</span>` +
+        `</div>` +
+        `<p style="margin:0; font-size:0.9375rem;">` + data.summary + `</p>`;
+
+      if (appState.tacticity === `elastomer`) {
+        svg.innerHTML = `
+          <rect x="8" y="8" width="584" height="204" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+          <text x="24" y="34" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">CIS-1,4-POLYBUTADIENE (ALL-CIS DOUBLE BONDS)</text>
+          <path d="M 36 86 L 78 62 L 138 62 L 180 86 L 240 86 L 282 62 L 342 62 L 384 86 L 444 86 L 486 62 L 546 62" fill="none" stroke="var(--data-1)" stroke-width="3" />
+          <line x1="78" y1="68" x2="138" y2="68" stroke="var(--data-2)" stroke-width="2.5" />
+          <line x1="282" y1="68" x2="342" y2="68" stroke="var(--data-2)" stroke-width="2.5" />
+          <line x1="486" y1="68" x2="546" y2="68" stroke="var(--data-2)" stroke-width="2.5" />
+          <text x="108" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">cis C=C</text>
+          <text x="312" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">cis C=C</text>
+          <text x="516" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">cis C=C</text>
+          <line x1="24" y1="118" x2="576" y2="118" stroke="var(--outline-variant)" stroke-width="1" />
+          <text x="24" y="142" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-3)">ETHYLENE–PROPYLENE TERPOLYMER (VULCANIZABLE)</text>
+          <rect x="28" y="158" width="110" height="32" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" />
+          <text x="83" y="179" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">Ethylene (–CH₂CH₂–)</text>
+          <line x1="138" y1="174" x2="170" y2="174" stroke="var(--outline)" stroke-width="2" />
+          <rect x="170" y="158" width="130" height="32" rx="4" fill="var(--tertiary-soft)" stroke="var(--tertiary)" />
+          <text x="235" y="179" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">Propylene (–CH₂CH(Me)–)</text>
+          <line x1="300" y1="174" x2="332" y2="174" stroke="var(--outline)" stroke-width="2" />
+          <rect x="332" y="158" width="228" height="32" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" />
+          <text x="446" y="179" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--positive)">Unsaturated Diene Unit → S Crosslink</text>
+        `;
+        return;
+      }
+
+      // Draw zig-zag Natta projection for PP
+      const ori = data.orientations;
+      let pts = [];
+      for (let i = 0; i < 12; i++) {
+        const x = 44 + i * 46;
+        const y = (i % 2 === 0) ? 124 : 96;
+        pts.push(x + `,` + y);
+      }
+
+      let out = `
+        <rect x="8" y="8" width="584" height="204" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="24" y="32" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">NATTA PROJECTION · CARBON BACKBONE + METHYL (–CH₃) ORIENTATION</text>
+        <polyline points="` + pts.join(` `) + `" fill="none" stroke="var(--outline)" stroke-width="3" />
+      `;
+
+      // Methyl substituents on every odd-indexed carbon (chiral centers)
+      for (let j = 0; j < 6; j++) {
+        const cx = 44 + (j * 2 + 1) * 46;
+        const cy = 96;
+        const dir = ori[j];
+        if (dir === 1) {
+          // Solid wedge pointing toward viewer (upward above backbone)
+          out += `
+            <polygon points="` + cx + `,` + cy + ` ` + (cx - 7) + `,58 ` + (cx + 7) + `,58" fill="var(--data-1)" />
+            <text x="` + cx + `" y="50" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">CH₃</text>
+          `;
+        } else {
+          // Hashed wedge pointing away from viewer (up-right or down in Natta projection)
+          out += `
+            <line x1="` + cx + `" y1="` + cy + `" x2="` + cx + `" y2="154" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="3 3" />
+            <text x="` + cx + `" y="170" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-2)">CH₃</text>
+          `;
+        }
+      }
+
+      // Legend bottom
+      out += `
+        <polygon points="30,196 42,190 42,202" fill="var(--data-1)" />
+        <text x="50" y="200" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Solid wedge: –CH₃ toward viewer</text>
+        <line x1="290" y1="196" x2="314" y2="196" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="3 3" />
+        <text x="322" y="200" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Dashed bond: –CH₃ away from viewer</text>
+      `;
+
+      svg.innerHTML = out;
+    }
+
+    // ---------- SECTION 05: FLASHCARDS ----------
+
+    function getFilteredCardIndices() {
+      const indices = [];
+      for (let i = 0; i < FLASHCARDS_DATA.length; i++) {
+        if (appState.fcFilter === `review`) {
+          if (appState.fcMastery[i] !== `mastered`) indices.push(i);
+        } else {
+          indices.push(i);
+        }
+      }
+      return indices;
+    }
+
+    function setFlashcardFilter(mode) {
+      appState.fcFilter = mode;
+      const allBtn = document.getElementById(`fc-filter-all`);
+      const revBtn = document.getElementById(`fc-filter-review`);
+      if (allBtn) allBtn.classList.toggle(`active`, mode === `all`);
+      if (revBtn) revBtn.classList.toggle(`active`, mode === `review`);
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+    }
+
+    function stepFlashcard(delta) {
+      const pool = getFilteredCardIndices();
+      if (pool.length === 0) return;
+      const pos = pool.indexOf(appState.fcIndex);
+      const currPos = pos === -1 ? 0 : pos;
+      const nextPos = (currPos + delta + pool.length) % pool.length;
+      appState.fcIndex = pool[nextPos];
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function rateFlashcard(status) {
+      const pool = getFilteredCardIndices();
+      if (pool.length === 0) return;
+      appState.fcMastery[appState.fcIndex] = status;
+      stepFlashcard(1);
+      persistState();
+    }
+
+    function renderFlashcard() {
+      const face = document.getElementById(`flashcard-face`);
+      const catEl = document.getElementById(`fc-category`);
+      const idxEl = document.getElementById(`fc-index`);
+      const termEl = document.getElementById(`fc-term`);
+      const ansEl = document.getElementById(`fc-answer`);
+      const flipBtn = document.getElementById(`fc-flip-btn`);
+      const masteredCountEl = document.getElementById(`fc-mastered-count`);
+      const noteEl = document.getElementById(`fc-status-note`);
+      if (!face || !catEl || !idxEl || !termEl || !ansEl || !flipBtn) return;
+
+      let masteredTotal = 0;
+      for (let i = 0; i < FLASHCARDS_DATA.length; i++) {
+        if (appState.fcMastery[i] === `mastered`) masteredTotal++;
+      }
+      if (masteredCountEl) masteredCountEl.textContent = masteredTotal + ` / ` + FLASHCARDS_DATA.length + ` mastered`;
+
+      const pool = getFilteredCardIndices();
+      if (pool.length === 0) {
+        catEl.textContent = `Complete`;
+        idxEl.textContent = `0 cards left`;
+        termEl.textContent = `All 10 concepts marked mastered!`;
+        ansEl.hidden = true;
+        flipBtn.disabled = true;
+        if (noteEl) noteEl.textContent = `Switch to “All Cards (10)” to review the full deck again.`;
+        return;
+      }
+
+      flipBtn.disabled = false;
+      if (pool.indexOf(appState.fcIndex) === -1) {
+        appState.fcIndex = pool[0];
+      }
+      const card = FLASHCARDS_DATA[appState.fcIndex];
+      const posInPool = pool.indexOf(appState.fcIndex) + 1;
+      const cardState = appState.fcMastery[appState.fcIndex];
+
+      catEl.textContent = card.category;
+      idxEl.textContent = `Card ` + posInPool + ` of ` + pool.length + (cardState === `mastered` ? ` · Mastered` : (cardState === `review` ? ` · Needs Review` : ``));
+      termEl.textContent = card.term;
+      ansEl.textContent = card.answer;
+      ansEl.hidden = !appState.fcFlipped;
+      face.classList.toggle(`flipped`, appState.fcFlipped);
+      flipBtn.textContent = appState.fcFlipped ? `Hide Answer` : `Show Answer`;
+      if (noteEl) noteEl.textContent = `Flip each card to test your recall before rating whether you have mastered the term.`;
+    }
+
+    // ---------- SECTION 06: MASTERY QUIZ ----------
+
+    function answerQuiz(qIndex, optIndex) {
+      appState.quizAnswers[qIndex] = optIndex;
+      renderQuiz();
+      renderProgress();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const item = QUIZ_DATA[i];
+        const chosen = appState.quizAnswers[i];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === item.correct;
+
+        html += `<article class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">Q0` + (i + 1) + `</span>
+            <span class="dossier-meta">` + (answered ? (isCorrect ? `Correct` : `Review Explanation`) : `Unanswered`) + `</span>
+          </div>
+          <h3>` + item.q + `</h3>
+          <div class="quiz-options">`;
+
+        for (let j = 0; j < item.options.length; j++) {
+          let cls = `quiz-opt`;
+          if (answered) {
+            if (j === item.correct) cls += ` correct`;
+            else if (j === chosen) cls += ` incorrect`;
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerQuiz(` + i + `, ` + j + `)">` + item.options[j] + `</button>`;
+        }
+
+        html += `</div>`;
+        if (answered) {
+          html += `<div class="quiz-feedback ` + (isCorrect ? `is-correct` : `is-wrong`) + `">` +
+            `<strong>` + (isCorrect ? `Correct: ` : `Not quite: `) + `</strong>` + item.rationale +
+          `</div>`;
+        }
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---------- INITIALIZATION ----------
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.tlWho) appState.tlWho = saved.tlWho;
+            if (saved.tlEra) appState.tlEra = saved.tlEra;
+            if (saved.tlSelectedId) appState.tlSelectedId = saved.tlSelectedId;
+            if (saved.mechMode) appState.mechMode = saved.mechMode;
+            if (typeof saved.mechStep === `number`) appState.mechStep = saved.mechStep;
+            if (saved.tacticity) appState.tacticity = saved.tacticity;
+            if (saved.reviewedSections) appState.reviewedSections = saved.reviewedSections;
+            if (typeof saved.fcIndex === `number`) appState.fcIndex = saved.fcIndex;
+            if (saved.fcFilter) appState.fcFilter = saved.fcFilter;
+            if (saved.fcMastery) appState.fcMastery = saved.fcMastery;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            updateSaveStatus(`Restored saved study progress`);
+          }
+        } catch (err) {
+          updateSaveStatus(`Ready`);
+        }
+      }
+
+      // Sync UI controls with restored state
+      [`all`, `ziegler`, `natta`, `both`].forEach(function(k) {
+        const b = document.getElementById(`tl-who-` + k);
+        if (b) b.classList.toggle(`active`, k === appState.tlWho);
+      });
+      [`all`, `early`, `mid`, `break`, `late`].forEach(function(k) {
+        const b = document.getElementById(`tl-era-` + k);
+        if (b) b.classList.toggle(`active`, k === appState.tlEra);
+      });
+      const tiBtn = document.getElementById(`mech-mode-ti`);
+      const niBtn = document.getElementById(`mech-mode-ni`);
+      if (tiBtn) tiBtn.classList.toggle(`active`, appState.mechMode === `titanium`);
+      if (niBtn) niBtn.classList.toggle(`active`, appState.mechMode === `nickel`);
+      for (let i = 0; i < 4; i++) {
+        const sb = document.getElementById(`mech-step-` + i);
+        if (sb) sb.classList.toggle(`active`, i === appState.mechStep);
+      }
+      const tacMap = { isotactic: `tac-iso`, syndiotactic: `tac-syn`, atactic: `tac-ata`, elastomer: `tac-elast` };
+      Object.keys(tacMap).forEach(function(k) {
+        const tb = document.getElementById(tacMap[k]);
+        if (tb) tb.classList.toggle(`active`, k === appState.tacticity);
+      });
+      const fcAll = document.getElementById(`fc-filter-all`);
+      const fcRev = document.getElementById(`fc-filter-review`);
+      if (fcAll) fcAll.classList.toggle(`active`, appState.fcFilter === `all`);
+      if (fcRev) fcRev.classList.toggle(`active`, appState.fcFilter === `review`);
+
+      renderTimeline();
+      renderMechanism();
+      renderTacticity();
+      renderFlashcard();
+      renderQuiz();
+      renderProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
